@@ -1,12 +1,14 @@
-<big>Advene user guide</big>
+Advene user guide
 
 = Warning =
+
+This user guide is being migrated from http://liris.cnrs.fr/advene/wiki/index.php/AdveneUserGuide[http://liris.cnrs.fr/advene/wiki/index.php/AdveneUserGuide] to Github. As long as this notice remains, the Github migration is not complete. Feel free to help :-)
 
 This user guide is far from being complete.  As a wiki user, you can edit the text, and add your own corrections or precisions. Please register with a username in the Preferences menu, so that we can identify contributors.
 
 = A tour of the interface =
 
-Let us have a look at the [[MainInterface]].
+Let us have a look at the MainInterface[MainInterface].
 
 = Creating a package =
 
@@ -17,7 +19,7 @@ one annotation type "Textual annotation" and one relation type
 
 == Selecting the video data ==
 
-The choice of the video data is done through the application Graphical User Interface (GUI). It is possible to select either a DVD, a video file or a video stream, through the File/Select a... menuitems or the corresponding icons.
+The choice of the video data is done through the application Graphical User Interface (GUI). It is possible to select either a DVD, a video file or a video stream, through the File/Select a... menuitem or the corresponding icons.
 
 * Video files: any format supported by the gstreamer framework.
 * DVD: you can specify the desired chapter/title to start with
@@ -33,7 +35,7 @@ It is possible, from a textual transcription of the contents of the video (exist
 
 ===  Creation from the timeline view ===
 
-The [[Timeline View]] also offers annotation creation facilities.
+The Timeline_View[Timeline view] also offers annotation creation facilities.
 
 === Creation by feature detection ===
 
@@ -42,20 +44,20 @@ Advene currently integrates support for the shotdetect application: run Player/D
 ===  Creation by importing from other formats ===
 
 The import module can generate a package of annotations (and often also schemas) from another file format. The formats supported at the moment (version 1.0) are:
+
 * Elementary text (.txt files), where each line contains the time (in milliseconds) of beginning, the time of end and the contents of the annotation, separated by tabs. For instance: <code><pre>0       500       foo</pre></code>
 * the subtitle format SRT (.srt files). 
 * format Xi (xml files)
-* the [http://www.let.kun.nl/sign-lang/echo/ELAN/ELAN_intro.html ELAN] format (.eaf files).
-* the [http://www.fon.hum.uva.nl/praat/ PRAAT] format
-* the [http://www.annodex.net/ CMML] format
-* the [http://www.anvil-software.de/ Anvil] format
+* the http://www.let.kun.nl/sign-lang/echo/ELAN/ELAN_intro.html[ELAN] format (.eaf files).
+* the http://www.fon.hum.uva.nl/praat/[PRAAT] format
+* the http://www.annodex.net/[CMML] format
+* the http://www.anvil-software.de/[Anvil] format
 * MPEG7 (FreeText annotations only)
 * Final Cut Pro XML format
-* [http://advene.org/cinelab/ Cinelab]
-* [http://sourceforge.net/projects/agtk/ AnnotationGraph]
-
-* Shotdetect  (from the [http://www.iri.centrepompidou.fr/ Lignes de temps] project)
-* IRI (from the [http://www.iri.centrepompidou.fr/ Lignes de temps] project)
+* http://advene.org/cinelab/[Cinelab]
+* http://sourceforge.net/projects/agtk/[AnnotationGraph]
+* Shotdetect  (from the http://www.iri.centrepompidou.fr/[Lignes de temps] project)
+* IRI (from the http://www.iri.centrepompidou.fr/[Lignes de temps] project)
 * TurTLe (RDF serialisation format)
 * Transcriber
 
@@ -88,19 +90,19 @@ Three types of views are proposed: ad-hoc views, static views and dynamic views.
 
 Adhoc views are GUI views, implemented by the Advene application Some of them can be parameterized by the user.
 
-* [[Timeline View]] : a classical representation as a timeline
-* [[Package Finder]] : a MacOS-X-finder-like representation of the package structure
-* [[Transcription View]] : dynamic transcription linked with the video stream
-* [[TALES Browser View]] : a column browser to explore the structure of TALES expressions
+* [Timeline View] : a classical representation as a timeline
+* [Package Finder] : a MacOS-X-finder-like representation of the package structure
+* [Transcription View] : dynamic transcription linked with the video stream
+* [TALES Browser View] : a column browser to explore the structure of TALES expressions
 
 Some components have the same behavior as adhoc-views (they can be embedded, sometimes saved...) but do not hold a view of the annotation structure.
 
-* [[NoteTaking View]] : the note taking view
-* [[EditAccumulator]] : a place to centralize annotation and relation edit windows
-* [[ActiveBookmarks]] : this view allows to memorize timestamps and navigate through them
-* [[Tag bag]] : allows to set tags (by drag and drop) on elements
-* [[Montage]] : define a dynamic montage of annotations
-* [[Video player]] : Additional video player, synchronized with the main video player (see [http://advene.org/screencasts/advene-multiple_video_player.ogv screencast])
+* [NoteTaking View] : the note taking view
+* [EditAccumulator] : a place to centralize annotation and relation edit windows
+* [ActiveBookmarks] : this view allows to memorize timestamps and navigate through them
+* [Tag bag] : allows to set tags (by drag and drop) on elements
+* [Montage] : define a dynamic montage of annotations
+* [Video player] : Additional video player, synchronized with the main video player (see [http://advene.org/screencasts/advene-multiple_video_player.ogv screencast])
 
 ==  Static views ==
 
