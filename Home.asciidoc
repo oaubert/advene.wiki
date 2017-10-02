@@ -8,7 +8,7 @@ This user guide is far from being complete.  As a wiki user, you can edit the te
 
 = A tour of the interface =
 
-Let us have a look at the MainInterface[MainInterface].
+Let us have a look at the MainInterface[main interface].
 
 = Creating a package =
 
