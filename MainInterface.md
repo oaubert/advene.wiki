@@ -10,4 +10,9 @@ Once an appropriate set of views is defined, it can be saved as a
 startup), or as a named view saved into the package. Workspaces can
 then be exchanged along with annotation data.
 
-![Advene annotated interface](https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
+(The
+[clickable version](https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
+of this image is available on an external website, Github wiki has
+some constraints that do not allow to put this kind of file directly).
+
+![Advene annotated interface](images/annotated_advene_screenshot_embedded.png)
