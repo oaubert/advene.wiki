@@ -13,6 +13,6 @@ then be exchanged along with annotation data.
 ![Advene annotated interface](images/annotated_advene_screenshot_embedded.png)
 
 (The
-[clickable version]https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
+[clickable version](https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
 of this image is available on an external website, Github wiki has
 some constraints that do not allow to put this kind of file directly).
