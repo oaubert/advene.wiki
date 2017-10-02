@@ -1,8 +1,3 @@
----
-title: NoteTaking View
-layout: wiki
----
-
 The note taking view is one of the main ways to create new annotations.
 They can be created either on the fly, by taking notes and inserting
 timestamps in them while watching the video, or by inserting timestamps

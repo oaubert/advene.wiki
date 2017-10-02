@@ -1,8 +1,3 @@
----
-title: DynamicViewSelector
-layout: wiki
----
-
 This component allows you to select the active [dynamic
 view](AdveneUserGuide#Dynamic_views),
 that will trigger various actions while playing the movie. To edit an

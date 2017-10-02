@@ -1,15 +1,9 @@
----
-title: DeveloppersWanted
-permalink: wiki/DeveloppersWanted/
-layout: wiki
----
-
 Developers wanted!
 ==================
 
 If you are interested in the development of the project, here are some
 of ideas of things we would like to implement, but lack the time to do
-so :
+so:
 
 ### Create annotation assistants
 
@@ -23,7 +17,6 @@ can bundle them with Advene.
 
 ### Player-related:
 
--   improve alternative players support (quicktime)
 -   implement support for other players (Carbon.Quicktime on Mac OS
     X...)
 
@@ -38,5 +31,5 @@ can bundle them with Advene.
 
 ### Packaging-related
 
--   package the application for Mandrake, RedHat, Suse, Gentoo ...
+-   package the application for Windows, MacOS, RedHat...
 

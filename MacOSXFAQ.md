@@ -1,8 +1,3 @@
----
-title: MacOSXFAQ
-layout: wiki
----
-
 Known limitations
 =================
 

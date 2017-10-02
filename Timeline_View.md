@@ -1,8 +1,3 @@
----
-title: Timeline View
-layout: wiki
----
-
 The timeline view shows a linear representation of the annotations,
 where each line corresponds to an annotation type. It is possible to
 select the displayed annotation types (“displayed types” button), and to

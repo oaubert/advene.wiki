@@ -1,8 +1,3 @@
----
-title: Montage
-layout: wiki
----
-
 The Montage view offers a quick way to play a defined sequence of
 annotations. It can be populated with annotations by drag and drop. You
 can also drop an annotation-type, in which case all its annotations will

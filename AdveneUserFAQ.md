@@ -1,8 +1,3 @@
----
-title: AdveneUserFAQ
-layout: wiki
----
-
 Is it possible to use a controlled vocabulary in annotations?
 =============================================================
 
@@ -13,7 +8,11 @@ editing an annotation, Advene will propose completions based on the
 first letters you typed. These completions are dynamically gathered from
 the existing annotations in the same type. They can also be specified in
 the annotation type property (edit annotation type, then fill the
-Advanced/Completions input field with the needed terms).
+`Advanced/Completions` input field with the needed terms).
+
+If you want to use only predefined terms (and disable the dynamic
+generation of completions), check the `Predefined terms only` option
+in `Edit/Preferences/Text content`.
 
 How to run Advene from its sources?
 ===================================
@@ -35,15 +34,14 @@ project, which all relate to freedom.
     for Advene, from the start, was the ability to work on a video
     (annotate, navigate...) on a 3-hour long train trip. Since network
     access is not generally available, the tool has to be offline.
--   Freedom to use any type (format) of video : a flash-based solution
-    would require to convert all videos into a flash supported format:
-    either .flv (proprietary flash format) or h264. Same with
-    HTML5-based solution: either h264, or VP8/webm, or theora/ogg. If
-    you have a large corpus on your hard disk, it may not be convenient
-    to have to convert everything before being able to work. Advene does
-    not stuck you with one video format. Moreover, one of the first
-    focuses of the Advene project was on DVDs, which cannot be read
-    through web browsers.
+-   Freedom to use any type (format) of video : video on the web still
+    require specific formats. Using a desktop application allows to
+    support a wider range of video formats. If you have a large corpus
+    on your hard disk, it may not be convenient to have to convert
+    everything before being able to work. Advene does not stuck you
+    with one video format. Moreover, one of the first focuses of the
+    Advene project was on DVDs, which cannot be read through web
+    browsers.
 -   Freedom to manage your own information (video and annotations): when
     working locally, you know where your information is. You are
     responsible for backing it up and sharing it. When using an online

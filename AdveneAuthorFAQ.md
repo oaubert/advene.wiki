@@ -1,8 +1,3 @@
----
-title: AdveneAuthorFAQ
-layout: wiki
----
-
 How to have a static view automatically opened when loading a package
 ---------------------------------------------------------------------
 

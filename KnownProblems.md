@@ -1,8 +1,3 @@
----
-title: KnownProblems
-layout: wiki
----
-
 (see also [DeveloppersWanted](DeveloppersWanted "wikilink"))
 
 Known problems

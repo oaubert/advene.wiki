@@ -1,8 +1,3 @@
----
-title: Transcription View
-layout: wiki
----
-
 This view shows annotations of a same type as a single text: the
 annotation contents are concatenated to generate a text, with
 customizable separators. The main use of this view is to show a set of

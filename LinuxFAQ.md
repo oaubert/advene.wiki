@@ -1,8 +1,3 @@
----
-title: LinuxFAQ
-layout: wiki
----
-
 Linux FAQ
 =========
 
