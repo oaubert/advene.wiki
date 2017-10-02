@@ -11,4 +11,4 @@ location of the interface (at the left, right or below the video, as
 well as on the right side of the interface). Click on name descriptions
 in the image below to access the corresponding documentation.
 
-![Advene annotated interface](images/annotated_advene_screenshot_embedded.svg)
+![Advene annotated interface](https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
