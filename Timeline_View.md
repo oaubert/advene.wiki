@@ -1,0 +1,136 @@
+---
+title: Timeline View
+layout: wiki
+---
+
+The timeline view shows a linear representation of the annotations,
+where each line corresponds to an annotation type. It is possible to
+select the displayed annotation types (“displayed types” button), and to
+reorganize their order (drag and drop from one type to another, drag and
+drop in the type selection windows).
+
+![The timeline view](images/TimelineView.png "The timeline view")
+
+*Zooming*: The zoom factor can be set from the combo box in the top
+toolbar. It represents the fraction of the movie that is visible, i.e.
+100% displays the whole movie, 30% displays one third of the movie. The
+keys 1 to 9 also set the zoom factor (1 displays the whole timeline, 9
+displays a small fraction of the timeline).
+
+Legend widget
+=============
+
+The legend widget at the left-hand side of the timeline presents the
+displayed annotation types. The button at the left of each
+annotation-type label restricts the playing to the annotations of the
+given type (it is useful to quickly display a dynamic montage of all the
+annotations of a given type). At the right of each annotation-type
+label, two arrows allow to navigate to the next/previous annotation in a
+given type. To save space, the navigation arrows are hidden in the
+default layout. You can display them by widening the legend widget (with
+the handle that lies between the legend widget and the annotations).
+
+Annotation selection
+====================
+
+Multiple annotations can be selected by drawing a frame around them.
+Once some annotations are selected, the popup menu of the timeline, as
+well as the second button in the toolbar, offer a number of actions upon
+the selection (unselect, delete, edit, merge, display in a table...).
+
+Annotation creation
+===================
+
+Annotations can be created from the timeline view, in multiple ways.
+
+-   From the contextual menu of an annotation type, you can create a new
+    annotation of this type that by default covers the whole movie,.
+-   From an existing annotation contextual menu:
+    -   “split at...” creates two annotations from one (same content),
+        using the pointer location as the end of the first, and the
+        beginning of the second.
+    -   “duplicate” creates a new annotation with the same duration,
+        which begins when the selected annotation ends.
+-   When the movie is playing, placing the pointer over an annotation
+    type and pressing 'enter' creates a new annotation with the current
+    movie time as begin time and proposes to edit its content. Once
+    edited, Enter validates the annotation (and sets the end time to the
+    current movie time), and Escape cancels the creation.
+-   From the contextual menu of the timeline background, you can also
+    create a new annotation that begins at the mouse position or at the
+    current player position.
+-   Control-click in the timeline background creates an annotation in
+    the appropriate type.
+
+Annotation fragment modification
+================================
+
+There are multiple ways to adjust the limits of the temporal fragments
+associated to an annotation:
+
+-   edit the annotation through its popup menu (right click or 'e'
+    keypress)
+-   use the annotation/annotation adjustment: drag the annotation to be
+    adjusted to the annotation that serves as a reference for the
+    adjustment, and select the appropriate adjustment from the popup
+    menu.
+-   use Control+wheel on an annotation: depending on the location of the
+    pointer on the annotation (left/right) it will increase/decrease the
+    begin/end time
+-   use Control+click on an annotation: depending on the location of the
+    pointer on the annotation (left/right) it will set the video current
+    time as begin/end time
+-   drag the beginning or the end of an annotation, and drop it in the
+    timeline background at the desired timestamp.
+
+Annotation transmutation
+========================
+
+To change the type of an annotation, just drag and drop the annotation
+upon the desired annotation type line. From the popup menu, select
+wether to move or delete the annotation, and wether to update its begin
+time.
+
+Dropping an annotation on the plus (+) sign in the legend or on its line
+will create a new annotation type and propose to move or copy the
+annotation to this new annotation type.
+
+Relation creation
+=================
+
+Binary relations between annotations can be created through a simple
+drag and drop from the origin annotation to the destination annotation.
+Compatible relation types will be then proposed to create a new
+relation, as well as the possibility to create a new annotation type.
+Note that relation types may be constrained by specific annotation
+types. The standard “Simple Relation” is defined to allow to relate any
+type with any other type.
+
+Ordering annotation types
+=========================
+
+The displayed annotation-types and their order can be customized. You
+can either drag and drop an annotation type to the space between two
+annotation types to reorder it, or to the leftmost button in the toolbar
+to remove it from display. Pressing the leftmost button opens a dialog
+allowing to specify the displayed annotation types and their order in
+one step.
+
+Screenshots display
+===================
+
+Screenshots are displayed along the timescale. Note that the precision
+of screenshots depends on their size. You can modify the size of the
+screenshots by resizing the vertical space of the timescale (with the
+handle between the timescale and the annotations).
+
+To save disk space and performance, as well as for copyright reasons,
+screenshots are taken on the fly. Note that:
+
+-   if you want your screenshots to be preserved across reboot, you
+    should specify the location of the imagecache directories through
+    the 'Edit/Preferences/Paths/Imagecache path' dialog. By default,
+    screenshots are saved in a temporary directory which may be emptied
+    upon reboot.
+-   when capturing screenshots, make sure that you have enough disk
+    space. A 1h30 movie can generate up to 700 MB of screenshots.
