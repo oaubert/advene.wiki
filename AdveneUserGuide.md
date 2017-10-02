@@ -1,21 +1,33 @@
----
-title: AdveneUserGuide
-layout: wiki
----
-
-<big>Advene user guide</big>
-
 If you have a local copy of this file, you can find the original
-document (that may be more up to date) on the [Advene website](http://advene.org/).
+document (that may be more up to date) on the
+[Github repository](https://github.com/oaubert/advene/wiki/AdveneUserGuide).
 
 Warning
 =======
 
-This user guide is far from being complete. As a wiki user, you can edit
-the text, and add your own corrections or precisions. Please register
-with a username in the Preferences menu, so that we can identify
-contributors. This guide will be included as help file in any Advene
-release.
+This user guide is far from being complete. As a wiki user, you can
+edit the text, and add your own corrections or precisions. This guide
+will be included as help file in future Advene releases.
+
+What is Advene?
+===============
+
+The cross-platform Advene application allows users to easily create
+comments and analyses of video documents, through the definition of
+time-aligned annotations and their mobilisation into
+automatically-generated or user-written comment views (HTML documents,
+etc). Annotations can also be used to modify the rendition of the
+audiovisual document on the fly, thus providing virtual montage,
+captioning, navigation... capabilities. Users can exchange their
+comments/analyses in the form of Advene packages, independently from
+the video itself.
+
+The Advene (Annotate Digital Videos, Exchange on the NEt) project is
+aimed towards communities exchanging discourses (analysis, studies)
+about audiovisual documents (e.g. movies). This requires that
+audiovisual content and hypertext facilities be integrated, thanks to
+annotations providing explicit structures on audiovisual streams, upon
+which hypervideo documents can be engineered.
 
 A tour of the interface
 =======================
@@ -27,41 +39,46 @@ Creating a package
 
 When the application is launched, a template package is loaded. It
 contains one schema “Simple text”, which defines one annotation type
-“Textual annotation” and one relation type “Elementary relation”. It is
-thus possible to immediately annotate a video with this simple initial
-schema.
+“Textual annotation” and one relation type “Elementary relation”. It
+is thus possible to immediately annotate a video with this simple
+initial schema. Other annotation types can be created at any time, to
+reflect the analysis carried out by the user.
 
 Selecting the video data
 ------------------------
 
-The choice of the video data is done through the application Graphical
-User Interface (GUI). It is possible to select either a DVD, a video
-file or a video stream, through the File/Select a... menuitems or the
-corresponding icons.
+The choice of the source video is done through the application GUI. It
+is possible to select either a video file, a DVD or a video stream,
+through the File/Select a... menuitems or the corresponding icons.
 
 -   Video files: any format supported by the
-    [GStreamer framework](http://www.gstreamer.org/).
--   DVD: you can specify the desired chapter/title to start with
+    [GStreamer framework](http://www.gstreamer.org/), with its various
+    plugins.
+-   DVD: you can specify the desired chapter/title to start with. Be
+    careful with DVDs: they were not made for frequent seeking, we
+    already crashed some DVD readers. It is advised to rather rip the
+    DVD to a video file.
 -   Video streams: you can enter either the URL of a video stream, or
     the URL of a youtube/googlevideo/dailymotion page from which the
     video stream URL will be extracted.
 
 Once the video source is selected, it is possible to navigate in the
-movie with the navigation buttons (play, pause, fast forward and rewind)
-and with the slider.
+movie with the navigation buttons (play, pause, fast forward and
+rewind), with the slider or using the
+[navigation shortcuts](AdveneShortcuts). Playback speed can be
+adjusted, without changing the pitch of the audio.
 
 Creating annotations
 --------------------
 
 ### Creation from a textual transcription
 
-It is possible, from a textual transcription of the contents of the
-video (existing or created on the fly), to simply define timestamp
-marks, in order to generate annotations from the timestamped text. The
-[NoteTaking View](NoteTaking_View "wikilink") offers the interface for
-this method. It can also be used to take notes on-the-fly while
-watching the movie. Timestamp marks will then automatically be
-inserted.
+Using the [NoteTaking View](NoteTaking_View "wikilink") you can define
+timestamp marks inside a textual transcription of the contents of the
+video (existing or created on the fly), in order to generate
+annotations from the timestamped text. It can also be used to take
+notes on-the-fly while watching the movie. Timestamp marks can be
+automatically inserted.
 
 ### Creation from the timeline view
 
@@ -70,25 +87,52 @@ creation facilities.
 
 ### Creation by feature detection
 
-Advene currently integrates support for the shotdetect application: run
-Player/Detect shots, and the shotdetect application will be used to try
-to detect shots in the loaded movie. The Advene framework makes it easy
-to integrate many types of data, so if you have a working feature
-extraction application, do not hesitate to contact us to see how to
-integrate it.
+Advene can integrate video processors that are able to generate
+annotation from the video, through the "File/Process video..."
+menu. Currently available filters include:
+
+- shotdetect application for detecting shots.
+- audio segmentation to annotate non-silent fragments.
+- sound enveloppe to generate a (crude) waveform.
+- barcode (qr-code)
+- feature detection (if the appropriate libs are installed) through
+  opencv HAAR filters.
+
+The Advene framework makes it easy to integrate many types of data, so
+if you have a working feature extraction application, do not hesitate
+to contact us to see how to integrate it.
 
 ### Creation by importing from other formats
 
-The import module can generate a package of annotations (and often also
-schemas) from another file format. The formats supported at the moment
-(version 0.42) are:
+The import module can generate a package of annotations (and often
+also schemas) from another file format. The formats supported at the
+moment (version 3.3) are:
 
--   Elementary text (.txt files), where each line contains the time (in
-    milliseconds) of beginning, the time of end and the contents of the
-    annotation, separated by tabs. For instance: <code>
-        0       500       foo
+-   Elementary text (.txt files).  The text importer handles input
+    files with 1 annotation per line. Each line consists in
+    whitespace-separated data items (whitespace can be any number of
+    actual space or tab characters).     The format of each line is either
 
+    <code>
+    begin_time end_time annotation_data
     </code>
+
+    or
+
+    <code>
+    begin_time annotation_data
+    </code>
+
+    The "timestamp" setting specifies which format must be used. If
+    set to "auto" (automatic detection), it will try to detect the
+    appropriate format but can be mislead if annotation data looks
+    like a timestamp. In doubt, specify your format.
+
+    begin_time and end_time can be formatted in various ways: plain
+      integers (2134, 134...) are considered as milliseconds, float
+      numbers (2.134 or .134 or 2.) are considered as
+      seconds. Formatted timestamps with colons can also be used: m:s,
+      m:s.ms, h:m:s, h:m:s.ms
 
 -   the subtitle format SRT (.srt files).
 -   format Xi (xml files)
@@ -102,9 +146,6 @@ schemas) from another file format. The formats supported at the moment
 -   Final Cut Pro XML format
 -   [Cinelab](http://advene.org/cinelab/)
 -   [AnnotationGraph](http://sourceforge.net/projects/agtk/)
-
-<!-- -->
-
 -   Shotdetect (from the [Lignes de
     temps](http://www.iri.centrepompidou.fr/) project)
 -   IRI (from the [Lignes de temps](http://www.iri.centrepompidou.fr/)
@@ -135,7 +176,8 @@ Data can also be exported in various formats:
 -   RDF
 
 Thanks to the template system integrated into Advene, it is easy to
-export data to XML-based formats.
+export data to XML-based formats, and possible to do so with other
+kinds of format.
 
 Visualizing annotations
 =======================
@@ -155,14 +197,13 @@ Adhoc views are GUI views, implemented by the Advene prototype. Some of
 them can be parameterized by the user.
 
 -   [Timeline View](Timeline_View "wikilink") : a classical
-    representation as a timeline
--   [Tree View](Tree_View "wikilink") : a hierarchical representation
--   [Package Finder](Package_Finder "wikilink") : a MacOS-X-finder-like
-    representation
+    representation as a timeline.
+-   [Package Finder](Package_Finder "wikilink") : a OSX-finder-like
+    representation of the package data.
 -   [Transcription View](Transcription_View "wikilink") : dynamic
-    transcription linked with the video stream
+    transcription linked with the video stream.
 -   [TALES Browser View](TALES_Browser_View "wikilink") : a column
-    browser to explore the structure of TALES expressions
+    browser to explore the structure of TALES expressions.
 
 Some components have the same behavior as adhoc-views (they can be
 embedded, sometimes saved...) but do not hold a view of the annotation
@@ -526,14 +567,30 @@ fields, where each line looks like &lt;pre&gt;name=value&lt;/pre&gt;
 Thus, a structured annotation whith the fields `title`, `content` and
 `number` could contain
 
-`number=42`  
-`title=Surprise !`  
+`number=42`
+`title=Surprise !`
 `content=The hero is entering a room, finding all his friends.`
 
-The exploitation of this type of content is carried out in the TALES
+The exploitation of this type of content is carried out through TALES
 expressions using the method `parsed` applied to the content. Thus, to
-reach the number of the plan, we use the syntax
-`here/content/parsed/number`
+reach the shot number, use the syntax `here/content/parsed/number`
+
+### JSON data
+
+JSON content can be parsed by Advene in order to access individual fields.
+The exploitation of this type of content is carried out in the TALES
+expressions using the method `parsed` applied to the content. The above example could be represented by
+
+<code>
+{
+    "number": 42,
+    "title": "Surprise !",
+    "content", "The hero is entering a room, finding all his friends."
+}
+</code>
+
+To reach the shot number, we use the same syntax
+`here/content/parsed/number`.
 
 ### Numeric values
 
@@ -592,4 +649,3 @@ To do
 
 -   reaction time value
 -   advene model
-
