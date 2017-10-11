@@ -164,4 +164,20 @@ situation, in a selection box above the timeline.
 - "Annotation scrolling" : the timeline will scroll if the cursor
   reaches an annotation that is not visible.
 
+Limiting display
+================
+
+Sometimes, the timeline zoom reaches limit when zooming in: we had
+some users needing to annotate 24h long videos, globally but also at a
+more precise scale (some seconds). To accommodate this scenario, a
+"display limiting" feature is present: it temporarily restricts the
+display of the timeline to a given time range (i.e. the 100% zoom will
+display only the specific range). Hence the higher levels of zoom can
+give a better resolution. To activate it, you can either
+
+- select a rectangular area in the timeline background. The popup menu
+  will propose to limit the display to the selected area.
+- position the timeline (zoom level, position) in the configuration
+  that should be your new "100%" level and right-click in the view tab
+  label, to select "Limit display to the visible area".
 
