@@ -18,20 +18,23 @@ Legend widget
 The legend widget at the left-hand side of the timeline presents the
 displayed annotation types. The button at the left of each
 annotation-type label restricts the playing to the annotations of the
-given type (it is useful to quickly display a dynamic montage of all the
-annotations of a given type). At the right of each annotation-type
-label, two arrows allow to navigate to the next/previous annotation in a
-given type. To save space, the navigation arrows are hidden in the
-default layout. You can display them by widening the legend widget (with
-the handle that lies between the legend widget and the annotations).
+given type (it is useful to quickly display a dynamic montage of all
+the annotations of a given type).
+
+At the right of each annotation-type label, two arrows allow to
+navigate to the next/previous annotation in a given type. To save
+space, the navigation arrows are hidden in the default layout. You can
+display them by widening the legend widget (with the handle that lies
+between the legend widget and the annotations).
 
 Annotation selection
 ====================
 
-Multiple annotations can be selected by drawing a frame around them.
-Once some annotations are selected, the popup menu of the timeline, as
-well as the second button in the toolbar, offer a number of actions upon
-the selection (unselect, delete, edit, merge, display in a table...).
+Multiple annotations can be selected by drawing a rectangular
+selection around them.  Once some annotations are selected, the popup
+menu of the timeline, as well as the second button in the toolbar,
+offer a number of actions upon the selection (unselect, delete, edit,
+merge, display in a table...).
 
 Annotation creation
 ===================
@@ -47,10 +50,11 @@ Annotations can be created from the timeline view, in multiple ways.
     -   “duplicate” creates a new annotation with the same duration,
         which begins when the selected annotation ends.
 -   When the movie is playing, placing the pointer over an annotation
-    type and pressing 'enter' creates a new annotation with the current
-    movie time as begin time and proposes to edit its content. Once
-    edited, Enter validates the annotation (and sets the end time to the
-    current movie time), and Escape cancels the creation.
+    type (in the legend column) and pressing 'enter' creates a new
+    annotation with the current movie time as begin time and proposes
+    to edit its content. Once edited, Enter validates the annotation
+    (and sets the end time to the current movie time), and Escape
+    cancels the creation.
 -   From the contextual menu of the timeline background, you can also
     create a new annotation that begins at the mouse position or at the
     current player position.
@@ -65,8 +69,12 @@ associated to an annotation:
 
 -   edit the annotation through its popup menu (right click or 'e'
     keypress)
--   use the annotation/annotation adjustment: drag the annotation to be
-    adjusted to the annotation that serves as a reference for the
+-   adjust the begin or end timecode with the frame selector, which
+    displays a number of frames around the current timecode that you
+    can pick from. Use the 'a' (for adjusting begin time) or 'A' (for
+    adjusting end time) shortcut when the mouse is over an annotation.
+-   align with another annotation's boundaries: drag the annotation to
+    be adjusted to the annotation that serves as a reference for the
     adjustment, and select the appropriate adjustment from the popup
     menu.
 -   use Control+wheel on an annotation: depending on the location of the
@@ -101,15 +109,21 @@ Note that relation types may be constrained by specific annotation
 types. The standard “Simple Relation” is defined to allow to relate any
 type with any other type.
 
-Ordering annotation types
-=========================
+Selection and ordering of annotation types
+==========================================
 
 The displayed annotation-types and their order can be customized. You
 can either drag and drop an annotation type to the space between two
 annotation types to reorder it, or to the leftmost button in the toolbar
-to remove it from display. Pressing the leftmost button opens a dialog
-allowing to specify the displayed annotation types and their order in
-one step.
+to remove it from display.
+
+Pressing the leftmost button opens a dialog allowing to specify the
+displayed annotation types and their order in one step.
+
+Once a specific annotation type selection/order has been defined, it
+can be saved as a package view, which will be saved in the package and
+can be later reopened. Right-click on the tab label to access the "Save"
+feature of the view.
 
 Screenshots display
 ===================
@@ -127,5 +141,27 @@ screenshots are taken on the fly. Note that:
     the 'Edit/Preferences/Paths/Imagecache path' dialog. By default,
     screenshots are saved in a temporary directory which may be emptied
     upon reboot.
--   when capturing screenshots, make sure that you have enough disk
-    space. A 1h30 movie can generate up to 700 MB of screenshots.
+-   when capturing screenshots, make sure that you have enough
+    memory/disk space. A 1h30 movie can generate up to 700 MB of
+    screenshots.
+
+Scrolling
+=========
+
+When the movie plays, the time cursor may get outside of the visible
+part of the timeline. Multiple options are proposed to handle this
+situation, in a selection box above the timeline.
+
+- "No scrolling" : no automatic scrolling is done at all. It allows to
+  explore the timeline independently from the movie playing. If you
+  need to reset the position to the currently playing position, use
+  the "Center" button at the right of the selection box.
+- "Continuous scrolling" : the timeline will be scrolled to maintain
+  constantly the cursor in the middle of the visible area when it is
+  possible (except on beginnning and end of the movie).
+- "Discrete scrolling" : the timeline will automatically scroll by 1
+  page (i.e. 1 visible window) when the cursor reaches the end of the visible window.
+- "Annotation scrolling" : the timeline will scroll if the cursor
+  reaches an annotation that is not visible.
+
+
