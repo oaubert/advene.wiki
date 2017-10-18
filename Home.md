@@ -1,19 +1,20 @@
 Advene Users Wiki
 =================
 
-Welcome on the [Advene](http://advene.org/) Users wiki. You
-will find in this wiki:
+Welcome on the [Advene](http://advene.org/) Users wiki. It holds
+documentation, FAQs, etc about the Advene project.
 
-Warning
--------
+This user guide is far from being complete.  As a wiki user, you can
+edit the text, and add your own corrections or precisions (you should
+have a "Edit" button above this text).
 
-This user guide is being migrated from
-[AdveneUserGuide](http://advene.org/wiki/index.php/AdveneUserGuide) to
-Github. As long as this notice remains, the Github migration is not
-complete. Feel free to help :-)
-
-This user guide is far from being complete.  As a wiki user, you can edit the text, and add your own corrections or precisions. Please register with a username in the Preferences menu, so that we can identify contributors.
-
+We previously had a web-based forum for general questions, but
+spammers made it a non-viable alternative. If you think you have found
+a bug, or have a feature request, please use the
+[bug tracker](https://github.com/oaubert/advene/issues). If you have
+general questions about using Advene, please add it to the
+[GeneralQuestions](GeneralQuestions "wikilink") page, so that other
+users can benefit from the answers.
 
 Documentation
 -------------
