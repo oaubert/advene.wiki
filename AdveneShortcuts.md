@@ -2,7 +2,7 @@ Advene shortcuts
 ================
 
 This wiki documents the shortcuts available in the most recent version
-of Advene (3.3).
+of Advene (3.5).
 
 Generic player shortcuts
 ------------------------
@@ -110,6 +110,9 @@ Timeline
 -   `Delete` or `Backspace` : delete the annotation
 -   Drag-and-drop of an annotation on another one: popup a menu to
     propose to create a relation, merge annotations or align bounds.
+-   `1` to `9`: if the *Edit/Preferences/Text content/Quick fill*
+    option is active, set the content of the annotation to the nth
+    predefined keyword for the given type.
 
 ### Quick edit mode
 
@@ -130,6 +133,10 @@ content through a small text entry with the following shortcuts:
     when validating
 -   `Space` : restrict playing to annotations of the given annotation-type
     (toggle)
+-   `1` to `9`: if the *Edit/Preferences/Text content/Quick fill*
+    option is active, create a new annotation with the current
+    position as begin time, and set its content to the nth predefined
+    keyword for the type.
 
 Active bookmarks
 ----------------
@@ -158,9 +165,13 @@ Note-taking
 Table view
 ----------
 
-- `Return` edits the content of the annotation
+- `Return` edits the content of the annotation in place
+- `Control-Return` opens the edit form for the annotation
 - `Control-<`/`Control->` modifies begin/end time
-- `Space` or `Control-Return` plays the selected annotation
+- `Space` plays the annotation
+-  `1` to `9`: if the *Edit/Preferences/Text content/Quick fill*
+    option is active, set the content of the annotation to the nth
+    predefined keyword for the given type.
 
 Element Edition popup
 ---------------------

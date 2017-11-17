@@ -30,11 +30,18 @@ between the legend widget and the annotations).
 Annotation selection
 ====================
 
+Annotation selection can be done individually by holding the Shift key
+and clicking on annotations.
+
 Multiple annotations can be selected by drawing a rectangular
 selection around them.  Once some annotations are selected, the popup
 menu of the timeline, as well as the second button in the toolbar,
 offer a number of actions upon the selection (unselect, delete, edit,
 merge, display in a table...).
+
+An existing selection can be extended to all annotations (of the same
+ type or all annotations) in the same time range as the already
+ selected annotations, through the popup menu.
 
 Annotation creation
 ===================
@@ -85,6 +92,24 @@ associated to an annotation:
     time as begin/end time
 -   drag the beginning or the end of an annotation, and drop it in the
     timeline background at the desired timestamp.
+
+Annotation content edition
+==========================
+
+Annotations can be edited either through the common Edit form (double
+click or press 'e'). If you only want to quickly edit the annotation
+content, just press "Return" when the mouse cursor is over an
+annotation, and you can edit the annotation content in-place, then
+validate with "Return" or cancel with "Escape".
+
+Moreover, if the Edit/Preferences/Text-content/Quick fill option is
+  active, a new edition mode becomes available in both Timeline and
+  Table view: pressing a numerical key between 1 and 9 will set the
+  content of the currently active annotation to the nth predefined
+  keyword for the given type.  If the cursor is over an annotation
+  type, then pressing a 1-9 key will create a new annotation at the
+  current player time, with the content of the nth predefined
+  keyword.
 
 Annotation transmutation
 ========================
@@ -180,4 +205,3 @@ give a better resolution. To activate it, you can either
 - position the timeline (zoom level, position) in the configuration
   that should be your new "100%" level and right-click in the view tab
   label, to select "Limit display to the visible area".
-
