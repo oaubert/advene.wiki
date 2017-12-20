@@ -102,14 +102,18 @@ content, just press "Return" when the mouse cursor is over an
 annotation, and you can edit the annotation content in-place, then
 validate with "Return" or cancel with "Escape".
 
-Moreover, if the Edit/Preferences/Text-content/Quick fill option is
-  active, a new edition mode becomes available in both Timeline and
-  Table view: pressing a numerical key between 1 and 9 will set the
-  content of the currently active annotation to the nth predefined
-  keyword for the given type.  If the cursor is over an annotation
-  type, then pressing a 1-9 key will create a new annotation at the
-  current player time, with the content of the nth predefined
-  keyword.
+Using predefined keywords to quickly input content
+==================================================
+
+If the *Edit/Preferences/Text-content/Quick fill* option is active, a
+new edition mode becomes available in both Timeline and Table view:
+pressing a numerical key between 1 and 9 will set the content of the
+currently active annotation to the nth predefined keyword for the
+given type.
+
+If the cursor is over an annotation type, then pressing
+a 1-9 key will create a new annotation at the current player time,
+with the content of the nth predefined keyword.
 
 Annotation transmutation
 ========================
