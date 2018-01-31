@@ -87,6 +87,9 @@ Timeline
 -   draw a rectangle on the background: if the area covers at least one
     annotation, select covered annotations. Else, propose to either
     create an annotation or to zoom on the selected area.
+-   Control-+/- : increase/decrease zoom level
+-   Control-1 to Control-9 : set zoom level to from 100% (Control-1)
+    to 2% (Control-9).
 
 ### Annotation widget
 
@@ -112,7 +115,10 @@ Timeline
     propose to create a relation, merge annotations or align bounds.
 -   `1` to `9`: if the *Edit/Preferences/Text content/Quick fill*
     option is active, set the content of the annotation to the nth
-    predefined keyword for the given type.
+    predefined keyword for the given type. If the annotation content
+    type is *Keyword list*, then multiple values can be entered and
+    `1` to `9` **toggle** the corresponding nth values from the
+    predefined list.
 
 ### Quick edit mode
 
