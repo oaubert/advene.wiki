@@ -14,8 +14,7 @@ no compilation is required), as described in the
 The video is not displayed (black screen)
 -----------------------------------------
 
-First, check in the log file $HOME/.advene/advene.log which mediaplayer
+First, check in the log file $HOME/.config/advene/advene.log which mediaplayer
 is used, and if there is any error message. If no specific message is
 displayed, it may come from the video output driver. Try to specify the
-X11 output driver instead of the XVideo output driver, through the
-Player/Configure player/Video output item.
+Gtk output driver through the Player/Configure player/Video output item. It is the safest option.
