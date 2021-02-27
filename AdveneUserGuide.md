@@ -651,14 +651,17 @@ Advene provides a tool that allows you to export annotations to static html file
 
 The records we can have in exports are much simpler than those we can have in advene.
 The html page displays the annotation text and its thumbnail and clicking on the thumbnail starts the web player that displays that part of the video.
+
 The integrated web player does not allow the use of superimposed text or subtitles, but only the possibility of viewing the movie starting from a certain time up to another, as defined in the annotation.
 
 To do this, you need to create a folder where all the files that advene creates during the export will be inserted.
 Care must be taken when exporting to insert the right video link.
-If it is a video on youtube insert on Video URL:
+If it is a video on youtube insert on Video URL: 
 https://www.youtube.com/watch?v=Ruf1lRNXmCQ
-If, on the other hand, it is a video on its own web server, enter on Video URL:
+
+If, on the other hand, it is a video on its own web server, enter on Video URL: 
 https://www.mysite.com/myvideo.mp4
+
 If it is a video on the local file system, enter on Video URL:
 /media/administrator/Desktop/myvideo.mp4
 
