@@ -10,6 +10,50 @@ edit the text, and add your own corrections or precisions. This guide
 will be included as help file in future Advene releases.
 
 <!--ts-->
+   * [Warning](#warning)
+   * [What is Advene?](#what-is-advene)
+   * [A tour of the interface](#a-tour-of-the-interface)
+   * [Creating a package](#creating-a-package)
+      * [Selecting the video data](#selecting-the-video-data)
+      * [Creating annotations](#creating-annotations)
+         * [Creation from a textual transcription](#creation-from-a-textual-transcription)
+         * [Creation from the timeline view](#creation-from-the-timeline-view)
+         * [Creation by feature detection](#creation-by-feature-detection)
+         * [Creation by importing from other formats](#creation-by-importing-from-other-formats)
+   * [Saving a package](#saving-a-package)
+   * [Visualizing annotations](#visualizing-annotations)
+      * [Adhoc views](#adhoc-views)
+      * [Static views](#static-views)
+   * [Braille support](#braille-support)
+   * [TALES syntax](#tales-syntax)
+      * [The Advene model](#the-advene-model)
+      * [TALES use in the web server](#tales-use-in-the-web-server)
+      * [TALES use in the static views](#tales-use-in-the-static-views)
+      * [TALES use in the dynamic views](#tales-use-in-the-dynamic-views)
+      * [TALES use in the queries](#tales-use-in-the-queries)
+      * [Access to package-specific resources](#access-to-package-specific-resources)
+   * [Dynamic views](#dynamic-views)
+      * [Definition](#definition)
+      * [Automatic launching](#automatic-launching)
+   * [Static views](#static-views-1)
+      * [Default static view](#default-static-view)
+   * [Schema definition](#schema-definition)
+      * [New schema creation](#new-schema-creation)
+      * [Adding an annotation type to a schema](#adding-an-annotation-type-to-a-schema)
+      * [Adding a relation type to a schema](#adding-a-relation-type-to-a-schema)
+   * [Package elements edition](#package-elements-edition)
+      * [Shared attributes](#shared-attributes)
+      * [Package specific attributes](#package-specific-attributes)
+      * [Annotation types](#annotation-types)
+         * [Simple structured form](#simple-structured-form)
+         * [JSON data](#json-data)
+         * [Numeric values](#numeric-values)
+      * [Relation types](#relation-types)
+      * [Views](#views)
+      * [Website Export](#website-export)
+
+<!-- Added by: oaubert, at: Tue Mar  2 18:37:06 CET 2021 -->
+
 <!--te-->
 
 What is Advene?
