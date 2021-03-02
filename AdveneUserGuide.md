@@ -5,7 +5,7 @@ document (that may be more up to date) on the
 Warning
 =======
 
-This user guide is far from being complete. As a wiki user, you can
+This user guide is far from being complete. This is a wiki, you are welcome to
 edit the text, and add your own corrections or precisions. This guide
 will be included as help file in future Advene releases.
 
@@ -60,13 +60,14 @@ through the File/Select a... menuitems or the corresponding icons.
     DVD to a video file.
 -   Video streams: you can enter either the URL of a video stream, or
     the URL of a youtube/googlevideo/dailymotion page from which the
-    video stream URL will be extracted.
+    video stream URL will be extracted. Due to frequently changing code from video hosting providers, video fetching may not be reliable.
+
 
 Once the video source is selected, it is possible to navigate in the
 movie with the navigation buttons (play, pause, fast forward and
 rewind), with the slider or using the
 [navigation shortcuts](AdveneShortcuts). Playback speed can be
-adjusted, without changing the pitch of the audio.
+adjusted, without changing the pitch of the audio, with the control below the video window.
 
 Creating annotations
 --------------------
@@ -91,12 +92,11 @@ Advene can integrate video processors that are able to generate
 annotation from the video, through the "File/Process video..."
 menu. Currently available filters include:
 
-- shotdetect application for detecting shots.
+- scenechange for detecting shots.
 - audio segmentation to annotate non-silent fragments.
 - sound enveloppe to generate a (crude) waveform.
 - barcode (qr-code)
-- feature detection (if the appropriate libs are installed) through
-  opencv HAAR filters.
+- feature detection - if the appropriate libs (opencv) are installed - such as hand/face presence
 
 The Advene framework makes it easy to integrate many types of data, so
 if you have a working feature extraction application, do not hesitate
@@ -134,6 +134,7 @@ moment (version 3.3) are:
       seconds. Formatted timestamps with colons can also be used: m:s,
       m:s.ms, h:m:s, h:m:s.ms
 
+-   WebAnnotation in JSON-LD format
 -   the subtitle format SRT (.srt files).
 -   format Xi (xml files)
 -   the
@@ -153,7 +154,7 @@ moment (version 3.3) are:
 -   TurTLe (RDF serialisation format)
 -   Transcriber
 
-You can import external data through the menu “File/Import file”
+You can import external data through the menu “File/Import file” or automate import using the advene_import script.
 
 Saving a package
 ================
@@ -167,6 +168,7 @@ XML format, .azp for Advene Zip Package.
 Data can also be exported in various formats:
 
 -   SRT
+-   WebAnnotation
 -   SMIL
 -   SVG timeline
 -   Spreadsheet (tab separated values)
@@ -184,16 +186,16 @@ Visualizing annotations
 
 After having created some annotations, it's possible to visualize them
 through the graphical interface or the web server. One of the aims of
-the advene project is to provide multiple views over annotated video
+the Advene project is to provide multiple views over annotated video
 streams.
 
-Three types of views are availables: ad-hoc views, static views and
+Three types of views are available: ad-hoc views, static views and
 dynamic views.
 
 Adhoc views
 -----------
 
-Adhoc views are GUI views, implemented by the Advene prototype. Some of
+Adhoc views are GUI views, implemented in the Advene prototype. Some of
 them can be parameterized by the user.
 
 -   [Timeline View](Timeline_View "wikilink") : a classical
@@ -207,7 +209,7 @@ them can be parameterized by the user.
 
 Some components have the same behavior as adhoc-views (they can be
 embedded, sometimes saved...) but do not hold a view of the annotation
-structure.
+structure, they rather use an intermediary data structure - that you can see as draft data intended to become annotations after transformation/validation.
 
 -   [NoteTaking View](NoteTaking_View "wikilink") : the note taking view
     (see FIXME)
@@ -302,8 +304,9 @@ exploit the possibilities offered by Advene.
 The Advene model
 ----------------
 
-FIXME Hierarchy (package, schemes, annotationTypes, relationTypes,
-annotations, relations, views, resources)
+The root of the Advene model is the package, which is the unit of information that is stored/shared.
+A package will contain structured data, queries against this data and definition of visualizations.
+Structured data is composed of annotations. These annotations can be linked through relations. Annotations and relations belong to exactly one user-defined annotation-type (resp. relation-type). Annotation- and relation-types are grouped into schemas.
 
 This hierarchy can be considered as a file system in which there are
 elements. A TALES expression will then be a path in this file system.
@@ -647,28 +650,20 @@ define new templates is to have a look at existing documents.
 Website Export
 --------------
 
-Advene provides a tool that allows you to export annotations to static html files (File, Website export…), which can then be uploaded to your own website and then used directly from the browser, without having advene loaded on the server.
+Advene provides a tool that allows you to export the defined web-based visualisations of annotations to static html files (File/Website export…), which can then be uploaded to any website and be used directly from the browser, without having to install Advene.
 
-The records we can have in exports are much simpler than those we can have in advene.
-The html page displays the annotation text and its thumbnail and clicking on the thumbnail starts the web player that displays that part of the video.
+In standard packages, the available views are mainly the integrated administration views, that offer an overview of the package's content. You also can create your own views using the Comment component, which is a WYSIWYG editor allowing to insert references to annotations or annotation types in a text, and generates a HTML template with appropriate links. The generated html page displays the annotation text and its thumbnail and clicking on the thumbnail starts the web player that displays that part of the video. More advanced visualizations can be achieved by users with technological expertise (ability to write HTML/CSS/js), who can also create their own HTML templates (using the TAL template language).
 
 The integrated web player does not allow the use of superimposed text or subtitles, but only the possibility of viewing the movie starting from a certain time up to another, as defined in the annotation.
 
 To do this, you need to create a folder where all the files that advene creates during the export will be inserted.
 Care must be taken when exporting to insert the right video link.
-If it is a video on youtube insert on Video URL: 
+If it is a video on youtube insert in Video URL: 
 https://www.youtube.com/watch?v=Ruf1lRNXmCQ
 
-If, on the other hand, it is a video on its own web server, enter on Video URL: 
+If, on the other hand, it is a video on its own web server, enter in Video URL: 
 https://www.mysite.com/myvideo.mp4
 
-If it is a video on the local file system, enter on Video URL:
-/media/administrator/Desktop/myvideo.mp4
+The recommended way is to use a relative path name, like `myvideo.mp4` or `../movies/myvideo.mp4`. In this case, the directory is relative to the one of the exported html files. If you specify for instance `myvideo.mp4` then you can simply copy the video file in the same directory as the exported HTML files (after export) so that it is accessible.
 
 At this point, click on convert and advene prepares all the necessary files to upload to your website, including the web player.
-
-To do
-=====
-
--   reaction time value
--   advene model
