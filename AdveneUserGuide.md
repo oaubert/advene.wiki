@@ -9,6 +9,9 @@ This user guide is far from being complete. This is a wiki, you are welcome to
 edit the text, and add your own corrections or precisions. This guide
 will be included as help file in future Advene releases.
 
+<!--ts-->
+<!--te-->
+
 What is Advene?
 ===============
 
