@@ -2,12 +2,12 @@ If you have a local copy of this file, you can find the original
 document (that may be more up to date) on the
 [Github repository](https://github.com/oaubert/advene/wiki/AdveneUserGuide).
 
-Warning
-=======
-
-This user guide is far from being complete. This is a wiki, you are welcome to
+*Warning* This user guide is far from being complete. This is a wiki, you are welcome to
 edit the text, and add your own corrections or precisions. This guide
 will be included as help file in future Advene releases.
+
+Table of contents
+=================
 
 <!--ts-->
    * [Warning](#warning)
