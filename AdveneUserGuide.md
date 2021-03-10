@@ -47,12 +47,13 @@ Table of contents
       * [Annotation types](#annotation-types)
          * [Simple structured form](#simple-structured-form)
          * [JSON data](#json-data)
+         * [Keyword list](#keyword-list)
          * [Numeric values](#numeric-values)
       * [Relation types](#relation-types)
       * [Views](#views)
       * [Website Export](#website-export)
 
-<!-- Added by: oaubert, at: Tue Mar  2 18:37:06 CET 2021 -->
+<!-- Added by: oaubert, at: Tue Mar  10 10:37:06 CET 2021 -->
 
 <!--te-->
 
@@ -80,6 +81,25 @@ A tour of the interface
 =======================
 
 Let us have a look at the [MainInterface](MainInterface "wikilink").
+
+![Advene annotated interface](images/annotated_advene_screenshot_embedded.png)
+
+The interface is a flexible space where you can open various views,
+depending on your activity. The only fixed view is the video output. You
+can drag and drop view icons from the top toolbar into the desired
+location of the interface (at the left, right or below the video, as
+well as on the right side of the interface). Click on name descriptions
+in the image below to access the corresponding documentation.
+
+(The
+[clickable version](https://olivieraubert.net/advene/images/annotated_advene_screenshot_embedded.svg)
+of this image is available on an external website, Github wiki has
+some constraints that do not allow to put this kind of file directly).
+
+Once an appropriate set of views is defined, it can be saved as a
+`workspace`, either as the default one (that will be loaded upon Advene
+startup), or as a named view saved into the package. Workspaces can
+then be exchanged along with annotation data.
 
 Creating a package
 ==================
@@ -143,17 +163,21 @@ menu. Currently available filters include:
 - audio segmentation to annotate non-silent fragments.
 - sound enveloppe to generate a (crude) waveform.
 - barcode (qr-code)
-- feature detection - if the appropriate libs (opencv) are installed - such as hand/face presence
+- feature detection such as hand/face presence - if the appropriate
+  libs (opencv) are installed
 
-The Advene framework makes it easy to integrate many types of data, so
-if you have a working feature extraction application, do not hesitate
-to contact us to see how to integrate it.
+The Advene framework makes it easy to integrate many types of data -
+it defines APIs for import and export filters that take care of the
+integration and video access part.  If you have a working feature
+extraction application/algorithm, do not hesitate to
+[contact us](mailto:contact@olivieraubert.net) to see how to integrate
+it.
 
 ### Creation by importing from other formats
 
 The import module can generate a package of annotations (and often
 also schemas) from another file format. The formats supported at the
-moment (version 3.3) are:
+moment (version 3.11) are:
 
 -   Elementary text (.txt files).  The text importer handles input
     files with 1 annotation per line. Each line consists in
@@ -612,10 +636,10 @@ or
 ### Simple structured form
 
 The simple structured form allows to create annotations easily
-containing various fields. For that, we create as many lines as of
-fields, where each line looks like &lt;pre&gt;name=value&lt;/pre&gt;
-Thus, a structured annotation whith the fields `title`, `content` and
-`number` could contain
+containing various fields. For that, we use a custom text-based
+formation, with one line per field. Each line has the form
+&lt;pre&gt;name=value&lt;/pre&gt; Thus, a structured annotation whith
+the fields `title`, `content` and `number` could contain
 
 `number=42`
 `title=Surprise !`
@@ -627,7 +651,7 @@ reach the shot number, use the syntax `here/content/parsed/number`
 
 ### JSON data
 
-JSON content can be parsed by Advene in order to access individual fields.
+JSON content can be parsed by Advene in order to express structured information.
 The exploitation of this type of content is carried out in the TALES
 expressions using the method `parsed` applied to the content. The above example could be represented by
 
@@ -642,12 +666,58 @@ expressions using the method `parsed` applied to the content. The above example 
 To reach the shot number, we use the same syntax
 `here/content/parsed/number`.
 
+### Keyword list
+
+The Keyword list type indicates that the (textual) content of
+annotations will consist in a set of keywords, separated by commas
+(,). An optional comment can be added the keyword list, between
+parentheses, e.g.:
+
+<code>
+keyword1,keyword2,keyword3(comment)
+</code>
+
+Additional metadata associated to each keyword can be specified in the
+annotation type definition. More precisely, the `Completion` field (in
+advanced annotation-type options) holds a list of predefined keywords. It is
+possible to limit the valid content to predefined keywords (see
+`Edit/Preferences/Text-Content/Predefined terms only`). If you
+activate the Quick fill option (in
+`Edit/Preferences/Text-Content/Quick fill`), then using the keys 1 to
+9 when over an annotation representation (in the timeline for
+instance) will toggle (add or remove from the keyword list) the
+corresponding keyword from the completion list.
+
+The `Value metadata` field in advanced annotation-type options can be
+used to associate additional metadata to each keyword. It consists in
+a JSON-encoded dictionary, whose keys are the keywords. The values are
+themselves dictionaries holding structured data about the keyword. The
+following example (taken from the
+[AdA project](https://projectada.github.io/)) uses this feature
+to ensure import/export from/to RDF with specific values.
+
+<code>
+{ "extreme long shot": {
+    "ontology_uri": "http://ada.filmontology.org/resource/2020/03/17/AnnotationValue/FieldSize_extreme_long_shot",
+    "numeric_value": 2.0
+    },
+ "long shot": {
+    "ontology_uri": "http://ada.filmontology.org/resource/2020/03/17/AnnotationValue/FieldSize_long_shot",
+    "numeric_value": 3.0
+  },
+  "medium long shot": {
+    "ontology_uri": "http://ada.filmontology.org/resource/2020/03/17/AnnotationValue/FieldSize_medium_long_shot",
+    "numeric_value": 4.0
+  }
+}
+<code>
+
 ### Numeric values
 
-Annotations with the application/x-advene-values mimetype will be
-rendered on the timeline with graphs representing the values. The format
-is a simple textual list of values between 0 and 100, separated by
-spaces, such as <code>
+Annotations with *the Numeric values* (`application/x-advene-values`)
+mimetype will be rendered on the timeline with bargraphs representing
+the values. The format is a simple textual list of values between 0
+and 100, separated by spaces, such as <code>
 
     10 5 27 40 60
 
@@ -697,20 +767,44 @@ define new templates is to have a look at existing documents.
 Website Export
 --------------
 
-Advene provides a tool that allows you to export the defined web-based visualisations of annotations to static html files (File/Website export…), which can then be uploaded to any website and be used directly from the browser, without having to install Advene.
+Advene provides a tool that allows you to export the defined web-based
+visualisations of annotations to static html files (`File/Website
+export…`), which can then be uploaded to any website and be used
+directly from the browser, without having to install Advene.
 
-In standard packages, the available views are mainly the integrated administration views, that offer an overview of the package's content. You also can create your own views using the Comment component, which is a WYSIWYG editor allowing to insert references to annotations or annotation types in a text, and generates a HTML template with appropriate links. The generated html page displays the annotation text and its thumbnail and clicking on the thumbnail starts the web player that displays that part of the video. More advanced visualizations can be achieved by users with technological expertise (ability to write HTML/CSS/js), who can also create their own HTML templates (using the TAL template language).
+In standard packages, the available views are mainly the integrated
+administration views, that offer an overview of the package's
+content. You also can create your own views using the Comment
+component, which is a WYSIWYG editor allowing to insert references to
+annotations or annotation types in a text, and generates a HTML
+template with appropriate links. The generated html page displays the
+annotation text and its thumbnail and clicking on the thumbnail starts
+the web player that displays that part of the video. More advanced
+visualizations can be achieved by users with technological expertise
+(ability to write HTML/CSS/js), who can also create their own HTML
+templates (using the TAL template language).
 
-The integrated web player does not allow the use of superimposed text or subtitles, but only the possibility of viewing the movie starting from a certain time up to another, as defined in the annotation.
+The integrated web player does not allow the use of superimposed text
+or subtitles yet, but only the possibility of viewing the movie
+starting from a certain time up to another, as defined in the
+annotation.
 
-To do this, you need to create a folder where all the files that advene creates during the export will be inserted.
-Care must be taken when exporting to insert the right video link.
-If it is a video on youtube insert in Video URL: 
+To do this, you need to create a folder where all the files that
+advene creates during the export will be inserted.  Care must be taken
+when exporting to insert the right video link.
+
+If it is a video on youtube insert in Video URL:
 https://www.youtube.com/watch?v=Ruf1lRNXmCQ
 
-If, on the other hand, it is a video on its own web server, enter in Video URL: 
+If, on the other hand, it is a video on its own web server, enter in Video URL:
 https://www.mysite.com/myvideo.mp4
 
-The recommended way is to use a relative path name, like `myvideo.mp4` or `../movies/myvideo.mp4`. In this case, the directory is relative to the one of the exported html files. If you specify for instance `myvideo.mp4` then you can simply copy the video file in the same directory as the exported HTML files (after export) so that it is accessible.
+The recommended way is to use a relative path name, like `myvideo.mp4`
+or `../movies/myvideo.mp4`. In this case, the directory is relative to
+the one of the exported html files. If you specify for instance
+`myvideo.mp4` then you can simply copy the video file in the same
+directory as the exported HTML files (after export) so that it is
+accessible.
 
-At this point, click on convert and advene prepares all the necessary files to upload to your website, including the web player.
+At this point, click on convert and advene prepares all the necessary
+files to upload to your website, including the web player.
