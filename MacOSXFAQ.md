@@ -1,6 +1,8 @@
 Known limitations
 =================
 
+- This page deals with the 1.x version of Advene. Work is underway (as of 2021) to update the Advene installer for MacOS X, but it is not yet available.
+
 -   When using a language other than english, some menu items are not
     translated
     ([details](http://bugzilla.gnome.org/show_bug.cgi?id=496721)).
