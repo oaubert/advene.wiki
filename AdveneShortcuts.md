@@ -2,7 +2,7 @@ Advene shortcuts
 ================
 
 This wiki documents the shortcuts available in the most recent version
-of Advene (3.5).
+of Advene (3.13).
 
 Generic player shortcuts
 ------------------------
@@ -90,6 +90,7 @@ Timeline
 -   Control-+/- : increase/decrease zoom level
 -   Control-1 to Control-9 : set zoom level to from 100% (Control-1)
     to 2% (Control-9).
+-   Control-Return : create an annotation at current player position (its type depends on the cursor position).
 
 ### Annotation widget
 
