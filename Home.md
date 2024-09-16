@@ -8,6 +8,8 @@ This user guide is far from being complete.  As a wiki user, you can
 edit the text, and add your own corrections or precisions (you should
 have a "Edit" button above this text).
 
+Note that the [research project AdA](https://www.cinepoetics.fu-berlin.de/en/methods/3_Tools/3_Documentation_AdA_Toolkit/index.html) produced a [manual](https://www.ada.cinepoetics.fu-berlin.de/media/ada-toolkit/Manual_Advene_AdA_Eng_Vers1_0.pdf), dedicated to annotating a film corpus with an ontology. It presents detailed usage information for all stages of the process. [Video tutorials](https://www.cinepoetics.fu-berlin.de/en/methods/3_Tools/3_Documentation_AdA_Toolkit/03_Advene-Basics-Einzelvideos_EN/index.html) are also available.
+
 If you think you have found
 a bug, or have a feature request, please use the
 [bug tracker](https://github.com/oaubert/advene/issues). If you have
