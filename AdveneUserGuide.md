@@ -258,7 +258,7 @@ Handling corpuses
 
 While Advene interacts with a single video, it is able to load
 multiple packages (hence multiple videos) and consider them as a
-corpus. See the [Corpus-handling] documentation for more explanations
+corpus. See the [CorpusHandling](CorpusHandling "wikilink") documentation for more explanations
 on the different features proposed.
 
 Visualizing annotations
