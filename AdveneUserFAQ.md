@@ -1,18 +1,26 @@
 Is it possible to use a controlled vocabulary in annotations?
 =============================================================
 
-Advene is intended to provide the maximum flexibility. It will thus not
-prevent you to enter words outside a given vocabulary. However, its
-completion feature makes it easy to have an homogeneous vocabulary. When
-editing an annotation, Advene will propose completions based on the
-first letters you typed. These completions are dynamically gathered from
-the existing annotations in the same type. They can also be specified in
-the annotation type property (edit annotation type, then fill the
-`Advanced/Completions` input field with the needed terms).
+Advene is intended to provide the maximum flexibility. It will thus
+not prevent you to enter words outside a given vocabulary. However,
+its completion feature makes it easy to have an homogeneous
+vocabulary. When editing an annotation, Advene will propose
+completions based on the first letters you typed. These completions
+are dynamically gathered from the existing annotations in the same
+type. They can also be specified in the annotation type property (edit
+annotation type, then fill the `Advanced/Completions` input field with
+the needed terms). The [AdA project
+manual](https://www.ada.cinepoetics.fu-berlin.de/media/ada-toolkit/Manual_Advene_AdA_Eng_Vers1_0.pdf)
+provides detailed information about this setup.
 
 If you want to use only predefined terms (and disable the dynamic
 generation of completions), check the `Predefined terms only` option
 in `Edit/Preferences/Text content`.
+
+In addition, the `Checker` view provides a `Completions` checker, that
+displays a table of the annotations that contain unspecified keywords
+for every annotation type that has predefined keywords. It can be used
+to identify the errors or the necessity to introduce new keywords.
 
 How to run Advene from its sources?
 ===================================

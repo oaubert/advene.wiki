@@ -21,6 +21,7 @@ Table of contents
          * [Creation by feature detection](#creation-by-feature-detection)
          * [Creation by importing from other formats](#creation-by-importing-from-other-formats)
    * [Saving a package](#saving-a-package)
+   * [Handling corpuses](#handling-corpuses)
    * [Visualizing annotations](#visualizing-annotations)
       * [Adhoc views](#adhoc-views)
       * [Static views](#static-views)
@@ -251,6 +252,14 @@ Data can also be exported in various formats:
 Thanks to the template system integrated into Advene, it is easy to
 export data to XML-based formats, and possible to do so with other
 kinds of format.
+
+Handling corpuses
+=================
+
+While Advene interacts with a single video, it is able to load
+multiple packages (hence multiple videos) and consider them as a
+corpus. See the [Corpus-handling] documentation for more explanations
+on the different features proposed.
 
 Visualizing annotations
 =======================
