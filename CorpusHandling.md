@@ -18,6 +18,10 @@ If a corpus has been saved as a _.apl_ file, it can be loaded through _Corpus_ /
 
 The search icon in the top-right corner of the interface searches by default in annotations of the current package. You can right-click on the icon, select "Searched elements" and check the "Corpus annotations"  checkbox. The query string will then be searched across all loaded packages.
 
+## Search and replace corpus annotations
+
+The Corpus menu features a "Corpus actions" item, that proposes actions that will be executed on the whole corpus. It proposes to do a global Search/Replace on all annotations.
+
 ## Exporting corpus as XLSX
 
 A corpus can be exported as a XLSX document, with annotation data stored along multiple criteria in different tabs of the XLSX file.
@@ -26,6 +30,7 @@ The XLSX corpus export filter proposes to
 * Create 1 tab per package
 * Create 1 tab per annotation-type
 * Create 1 tab per relation-type
+* Create a tab summarizing related annotations (used for REMIND)
 
 All these options can be combined.
 
