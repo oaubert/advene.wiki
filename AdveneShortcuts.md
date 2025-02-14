@@ -2,7 +2,7 @@ Advene shortcuts
 ================
 
 This wiki documents the shortcuts available in the most recent version
-of Advene (3.13).
+of Advene (3.15).
 
 Generic player shortcuts
 ------------------------
@@ -109,7 +109,7 @@ Timeline
     cursor position) to the current movie time
 -   control+scroll : update the annotation begin or end (depending on
     the cursor position) time. Holding Shift uses a larger increment
--   control+return : split the annotation at the current player position
+-   control+t : split the annotation at the current player position
     (if the position is in the annotation's bounds)
 -   `Delete` or `Backspace` : delete the annotation
 -   Drag-and-drop of an annotation on another one: popup a menu to
@@ -159,6 +159,7 @@ Note-taking
 
 -   `Control-Return` : insert a timestamp mark (if the movie is playing)
 -   `Control-Shift-Return` : pause and insert a timestamp mark
+-  `Escape`: play/pause + seek -2 s
 -   `Control-PageDown/PageUp` : go to next/previous mark
 -   Control-Scroll on a mark: update the mark timestamp. If the
     play-on-scroll option is set, the player will be set to the new
